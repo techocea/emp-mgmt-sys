@@ -11,9 +11,4 @@ export const AUTH_ROUTES: Routes = [
     path: 'register',
     component: RegisterForm,
   },
-  {
-    path: '',
-    redirectTo: 'login',
-    pathMatch: 'full',
-  },
 ];

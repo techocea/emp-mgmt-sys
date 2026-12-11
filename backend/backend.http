@@ -1,6 +1,13 @@
-@backend_HostAddress = http://localhost:5195
+@rootUrl = http://localhost:5195
 
 GET {{backend_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+POST {{rootUrl}}/api/user/register
+Content-Type: application/json
+
+{
+  "Email":"ocean@gmail.com",
+  "Password":"ocean123"
+}

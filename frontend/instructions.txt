@@ -14,3 +14,20 @@ ng g c features/employees/pages/employee-detail --skip-tests
 
 # 4. Dumb UI Components (Presentational)
 ng g c features/employees/components/employee-form --skip-tests
+
+# 1. Environments (creates src/environments/environment.ts & environment.development.ts)
+ng generate environments
+
+# 2. Core HTTP & Auth Services
+ng g s core/services/api-service --skip-tests
+ng g s core/auth/auth-service --skip-tests
+
+# 3. Core Auth Models (creates core/models/auth.model.ts)
+ng g i core/models/auth model
+
+# 4. Functional Guard & HTTP Interceptor (for protecting routes & attaching JWT)
+ng g g core/auth/auth --skip-tests
+ng g interceptor core/interceptors/jwt --skip-tests
+
+# 5. Employee Feature Service
+ng g s features/dashboard/services/employee --skip-tests

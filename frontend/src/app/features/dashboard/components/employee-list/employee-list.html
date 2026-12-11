@@ -1,0 +1,63 @@
+<section class="page-wrapper">
+  <div class="page-container">
+    
+    <!-- Header & Primary Action -->
+    <div class="page-header">
+      <div class="header-text">
+        <h1>Employees</h1>
+        <p>Manage your team directory, contact details, and locations</p>
+      </div>
+
+      <a routerLink="/employees/create" class="btn-primary">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        <span>Create Employee</span>
+      </a>
+    </div>
+
+    <!-- Data Table Card -->
+    <div class="table-card">
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>City</th>
+              <th>Phone</th>
+              <th class="text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Sample Row 1 (Replace with @for (emp of employees(); track emp.id)) -->
+            <tr>
+              <td class="col-id">#EMP-001</td>
+              <td class="col-name">Kasun Perera</td>
+              <td class="col-muted">kasun.p&#64;staffcore.io</td>
+              <td>Colombo</td>
+              <td class="col-muted">+94 77 123 4567</td>
+              <td class="col-actions">
+                <a routerLink="/employees/1" class="action-link">View</a>
+              </td>
+            </tr>
+
+            <!-- Sample Row 2 -->
+            <tr>
+              <td class="col-id">#EMP-002</td>
+              <td class="col-name">Nethmi Silva</td>
+              <td class="col-muted">nethmi.s&#64;staffcore.io</td>
+              <td>Negombo</td>
+              <td class="col-muted">+94 71 987 6543</td>
+              <td class="col-actions">
+                <a routerLink="/employees/2" class="action-link">View</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
