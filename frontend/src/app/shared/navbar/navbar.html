@@ -1,0 +1,27 @@
+<header class="navbar-header">
+  <nav class="navbar-container">
+    
+    <a routerLink="/" class="brand-link">
+      <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <path d="M14 17.5h7M17.5 14v7" />
+      </svg>
+      <span>StaffCore</span>
+    </a>
+
+    <div class="nav-links">
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/employees" routerLinkActive="active">Employees</a>
+      <a routerLink="/departments" routerLinkActive="active">Departments</a>
+      <a routerLink="/attendance" routerLinkActive="active">Attendance</a>
+    </div>
+
+    <div class="auth-actions">
+      <a routerLink="/auth/login" class="btn btn-ghost">Log in</a>
+      <a routerLink="/auth/register" class="btn btn-primary">Sign up</a>
+    </div>
+
+  </nav>
+</header>

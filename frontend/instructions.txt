@@ -1,0 +1,16 @@
+ng g c navbar
+ng g s Employee
+
+# 1. Models (DTO contracts matching your ASP.NET Core endpoints)
+ng g i features/employees/models/employee model
+ng g i features/employees/models/create-employee model
+
+# 2. HTTP Service
+ng g s features/employees/services/employee --skip-tests
+
+# 3. Smart Pages (Containers)
+ng g c features/employees/pages/employee-list --skip-tests
+ng g c features/employees/pages/employee-detail --skip-tests
+
+# 4. Dumb UI Components (Presentational)
+ng g c features/employees/components/employee-form --skip-tests

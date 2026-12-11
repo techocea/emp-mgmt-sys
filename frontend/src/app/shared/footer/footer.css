@@ -1,0 +1,58 @@
+.footer-wrapper {
+  background-color: #0f172a;
+  border-top: 1px solid #1e293b;
+  color: #94a3b8;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.875rem;
+}
+
+.footer-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-icon {
+  width: 20px;
+  height: 20px;
+  color: #3b82f6;
+}
+
+.brand-name {
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.copyright {
+  color: #64748b;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.footer-links a {
+  color: #94a3b8;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+  color: #f8fafc;
+}
