@@ -90,3 +90,22 @@
     display: none;
   }
 }
+
+.user-badge {
+  color: #cbd5e1;
+  font-size: 0.875rem;
+}
+
+.btn-logout {
+  background-color: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.btn-logout:hover {
+  background-color: rgba(239, 68, 68, 0.25);
+}

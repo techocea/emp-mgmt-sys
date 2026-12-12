@@ -4,7 +4,7 @@ export interface AuthRequest {
 }
 
 export interface AuthResponse {
-  token: string;
+  id?: number;
   email: string;
-  role: string;
+  message?: string;
 }

@@ -31,7 +31,7 @@ namespace backend.Controllers
             _context.Users.Add(user);
             await _context.SaveChangesAsync();
 
-            return Ok(new { message =  "Registration successful!",  status = true});
+            return Ok(new { message =  "Registration successful!", });
         }
 
         [HttpPost("login")]
@@ -43,13 +43,13 @@ namespace backend.Controllers
 
             if (user?.Password == null)
             {
-                return Unauthorized(new { message = "Invalid email or password.", status = false });
+                return Unauthorized(new { message = "Invalid email or password.", });
             }
 
             var verificationResult = _passwordHasher.VerifyHashedPassword(user, user.Password, request.Password);
             if (verificationResult == PasswordVerificationResult.Failed)
             {
-                return Unauthorized(new { message = "Invalid email or password.", status = false });
+                return Unauthorized(new { message = "Invalid email or password.", });
             }
 
             if (verificationResult == PasswordVerificationResult.SuccessRehashNeeded)
@@ -58,7 +58,7 @@ namespace backend.Controllers
                 await _context.SaveChangesAsync();
             }
 
-            return Ok(new { message = "Login successful!",  status = true });
+            return Ok(new { id = user.Id, email = user.Email  });
         }
     }
 }

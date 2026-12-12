@@ -32,20 +32,13 @@ export class LoginForm {
     this.errorMessage.set(null);
 
     this.authService.login(this.loginForm.getRawValue()).subscribe({
-      next: (res: any) => {
-        if (res.status == true) {
-          this.router.navigate(['/']);
-          console.log('Login successful');
-        } else {
-          this.isSubmitting.set(false);
-          this.errorMessage.set(res.message);
-          console.log('Login failed');
-        }
-      },
-      error: (error) => {
-        console.log('Login error:', error);
+      next: () => {
         this.isSubmitting.set(false);
-        this.errorMessage.set(error.error.message);
+        this.router.navigate(['/']);
+      },
+      error: (err) => {
+        this.isSubmitting.set(false);
+        this.errorMessage.set(err.error?.message || 'Invalid email or password.');
       },
     });
   }
