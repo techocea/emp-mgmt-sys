@@ -1,6 +1,6 @@
 <section class="page-wrapper">
   <div class="page-container">
-    
+
     <!-- Header & Primary Action -->
     <div class="page-header">
       <div class="header-text">
@@ -30,24 +30,24 @@
             </tr>
           </thead>
           <tbody>
-            @if (isLoading()) {
-              <tr>
-                <td colspan="5" class="col-muted">Loading employees...</td>
-              </tr>
+            @if (employees$ | async; as employees) {
+            @for (emp of employees; track emp.id) {
+            <tr>
+              <td class="col-id">#EMP-{{ emp.id }}</td>
+              <td class="col-name">{{ emp.name }}</td>
+              <td class="col-muted">{{ emp.email }}</td>
+              <td>{{ emp.city }}</td>
+              <td class="col-muted">{{ emp.phone }}</td>
+            </tr>
+            } @empty {
+            <tr>
+              <td colspan="5" class="col-muted">No employees found. Click "Create Employee" to add one.</td>
+            </tr>
+            }
             } @else {
-              @for (emp of employees(); track emp.id) {
-                <tr>
-                  <td class="col-id">#EMP-{{ emp.id }}</td>
-                  <td class="col-name">{{ emp.name }}</td>
-                  <td class="col-muted">{{ emp.email }}</td>
-                  <td>{{ emp.city }}</td>
-                  <td class="col-muted">{{ emp.phone }}</td>
-                </tr>
-              } @empty {
-                <tr>
-                  <td colspan="5" class="col-muted">No employees found. Click "Create Employee" to add one.</td>
-                </tr>
-              }
+            <tr>
+              <td colspan="5" class="col-muted">Loading employees...</td>
+            </tr>
             }
           </tbody>
         </table>

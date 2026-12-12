@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { ApiService } from '../../../core/services/api-service';
 import { Observable } from 'rxjs';
-import { Employee } from '../models/employee.model';
+import { CreateEmployeeRequest, Employee } from '../models/employee.model';
 
 @Injectable({
   providedIn: 'root',
@@ -11,5 +11,9 @@ export class EmployeeService {
 
   getEmployees(): Observable<Employee[]> {
     return this.api.get<Employee[]>('employee/getEmployees');
+  }
+
+  createEmployee(payload: CreateEmployeeRequest): Observable<Employee> {
+    return this.api.post<Employee>('employee/createEmployee', payload);
   }
 }

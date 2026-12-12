@@ -15,7 +15,7 @@
         <input 
           id="login-email" 
           type="email"
-          formControlName="Email"
+          formControlName="email"
           placeholder="name@company.com"
           />
           @if(loginForm.controls.email.touched && loginForm.controls.email.invalid){
@@ -25,7 +25,7 @@
 
       <div class="form-group">
         <label for="login-password">Password</label>
-        <input id="login-password" type="password" formControlName="Password" placeholder="Enter your password" required />
+        <input id="login-password" type="password" formControlName="password" placeholder="Enter your password" required />
         @if(loginForm.controls.password.touched && loginForm.controls.password.invalid){
           <span class="field-error">Password must be at least 6 characters long.</span>
         }
