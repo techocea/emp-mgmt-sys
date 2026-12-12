@@ -27,33 +27,28 @@
               <th>Email</th>
               <th>City</th>
               <th>Phone</th>
-              <th class="text-right">Actions</th>
             </tr>
           </thead>
           <tbody>
-            <!-- Sample Row 1 (Replace with @for (emp of employees(); track emp.id)) -->
-            <tr>
-              <td class="col-id">#EMP-001</td>
-              <td class="col-name">Kasun Perera</td>
-              <td class="col-muted">kasun.p&#64;staffcore.io</td>
-              <td>Colombo</td>
-              <td class="col-muted">+94 77 123 4567</td>
-              <td class="col-actions">
-                <a routerLink="/employees/1" class="action-link">View</a>
-              </td>
-            </tr>
-
-            <!-- Sample Row 2 -->
-            <tr>
-              <td class="col-id">#EMP-002</td>
-              <td class="col-name">Nethmi Silva</td>
-              <td class="col-muted">nethmi.s&#64;staffcore.io</td>
-              <td>Negombo</td>
-              <td class="col-muted">+94 71 987 6543</td>
-              <td class="col-actions">
-                <a routerLink="/employees/2" class="action-link">View</a>
-              </td>
-            </tr>
+            @if (isLoading()) {
+              <tr>
+                <td colspan="5" class="col-muted">Loading employees...</td>
+              </tr>
+            } @else {
+              @for (emp of employees(); track emp.id) {
+                <tr>
+                  <td class="col-id">#EMP-{{ emp.id }}</td>
+                  <td class="col-name">{{ emp.name }}</td>
+                  <td class="col-muted">{{ emp.email }}</td>
+                  <td>{{ emp.city }}</td>
+                  <td class="col-muted">{{ emp.phone }}</td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5" class="col-muted">No employees found. Click "Create Employee" to add one.</td>
+                </tr>
+              }
+            }
           </tbody>
         </table>
       </div>

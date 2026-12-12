@@ -18,8 +18,8 @@ export class RegisterForm {
   readonly errorMessage = signal<string | null>(null);
 
   readonly registerForm = this.fb.nonNullable.group({
-    Email: ['', [Validators.required, Validators.email]],
-    Password: ['', [Validators.required, Validators.minLength(6)]],
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(6)]],
   });
 
   onSubmit(): void {

@@ -1,6 +1,6 @@
 export interface AuthRequest {
-  Email: string;
-  Password: string;
+  email: string;
+  password: string;
 }
 
 export interface AuthResponse {

@@ -1,4 +1,5 @@
 ﻿using backend.Data;
+using backend.DTO;
 using backend.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -12,16 +13,20 @@ namespace backend.Controllers
         private readonly AppDbContext _context = context;
 
         [HttpGet("GetEmployees")]
-        public async Task<ActionResult<IEnumerable<Employee>>> GetEmployees()
+        public async Task<ActionResult<List<EmployeeResponse>>> GetEmployees()
         {
-            var employees = await _context.Employees.ToListAsync();
+            var employees = await _context.Employees
+                .Select(e => new EmployeeResponse(e.Id, e.Name, e.Email, e.City, e.Phone))
+                .ToListAsync();
             return Ok(employees);
         }
 
         [HttpGet("GetEmployeeById/{id:int}")]
-        public async Task<ActionResult<Employee>> GetEmployeeById(int id)
+        public async Task<ActionResult<EmployeeResponse>> GetEmployeeById(int id)
         {
-            var employee = await _context.Employees.FindAsync(id);
+            var employee = await _context.Employees
+                .Select(e => new EmployeeResponse(e.Id, e.Name, e.Email, e.City, e.Phone))
+                .FirstOrDefaultAsync(e => e.Id == id);
             if (employee == null)
             {
                 return Ok(new { message = "Employee not found.", status = false });
@@ -31,15 +36,31 @@ namespace backend.Controllers
         }
 
         [HttpPost("CreateEmployee")]
-        public async Task<ActionResult<Employee>> CreateEmployee(Employee employee)
+        public async Task<ActionResult<EmployeeResponse>> CreateEmployee(CreateEmployeeRequest request)
         {
-            if(employee == null)
+            var employee = new Employee
+            {
+                Name = request.Name,
+                Email = request.Email,
+                City = request.City,
+                Phone = request.Phone
+            };
+
+            if (employee == null)
                 return Ok(new { message = "Bad Request", status = false });
 
             _context.Employees.Add(employee);
             await _context.SaveChangesAsync();
 
-            return Ok(new { message = "Employee created statusfully!", status = true });
+            var response = new EmployeeResponse(
+                employee.Id,
+                employee.Name,
+                employee.Email,
+                employee.City,
+                employee.Phone
+        );
+
+            return Ok(new { message = "Employee created successfully!", response, status = true });
         }
 
         [HttpPut("UpdateEmployee/{id:int}")]

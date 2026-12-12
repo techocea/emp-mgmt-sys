@@ -1,9 +1,5 @@
 @rootUrl = http://localhost:5195
 
-GET {{backend_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
 POST {{rootUrl}}/api/user/register
 Content-Type: application/json
 
@@ -17,7 +13,25 @@ POST {{rootUrl}}/api/user/login
 Content-Type: application/json
 
 {
-  "Email":"ocean11@gmail.com",
+  "Email":"ocean@gmail.com",
   "Password":"ocean123"
 }
+
 ###
+GET {{rootUrl}}/api/employee/GetEmployees
+Accept: application/json
+
+###
+GET {{rootUrl}}/api/employee/GetEmployeeById/1
+Accept: application/json
+
+###
+POST {{rootUrl}}/api/employee/CreateEmployee
+Content-Type: application/json
+
+{
+  "Name": "John Doe",
+  "Email": "john.doe@example.com",
+  "City": "New York",
+  "Phone": "123-456-7890"
+}
