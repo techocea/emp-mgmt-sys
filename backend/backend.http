@@ -11,3 +11,13 @@ Content-Type: application/json
   "Email":"ocean@gmail.com",
   "Password":"ocean123"
 }
+
+###
+POST {{rootUrl}}/api/user/login
+Content-Type: application/json
+
+{
+  "Email":"ocean11@gmail.com",
+  "Password":"ocean123"
+}
+###

@@ -23,13 +23,6 @@ export class RegisterForm {
   });
 
   onSubmit(): void {
-    console.log(
-      'Form state:',
-      this.registerForm.status,
-      this.registerForm.errors,
-      this.registerForm.value,
-    );
-
     if (this.registerForm.invalid) {
       this.registerForm.markAllAsTouched();
       return;
@@ -40,6 +33,7 @@ export class RegisterForm {
 
     this.authService.register(this.registerForm.getRawValue()).subscribe({
       next: () => {
+        console.log('Registration successful');
         this.isSubmitting.set(false);
         this.router.navigate(['/auth/login']);
       },

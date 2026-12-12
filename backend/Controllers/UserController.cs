@@ -41,7 +41,7 @@ namespace backend.Controllers
             var user = await _context.Users
                 .FirstOrDefaultAsync(candidate => candidate.Email != null && candidate.Email.ToLower() == email);
 
-            if (user?.Password is null)
+            if (user?.Password == null)
             {
                 return Unauthorized(new { message = "Invalid email or password.", status = false });
             }
