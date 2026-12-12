@@ -35,3 +35,20 @@ Content-Type: application/json
   "City": "New York",
   "Phone": "123-456-7890"
 }
+
+###
+PUT {{rootUrl}}/api/employee/UpdateEmployee/7
+Content-Type: application/json
+
+{
+  "Name": "John Doe",
+  "Email": "john.doe@example.com",
+  "City": "New Jersey",
+  "Phone": "1234567890"
+}
+
+###
+DELETE {{rootUrl}}/api/employee/DeleteEmployee/8
+Accept: application/json
+
+###

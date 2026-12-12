@@ -23,4 +23,20 @@ export class EmployeeList implements OnInit {
   getEmployees(): void {
     this.employees$ = this.employeeService.getEmployees();
   }
+
+  onDelete(id: number): void {
+    if (!confirm('Are you sure you want to delete this employee?')) {
+      return;
+    }
+
+    this.employeeService.deleteEmployee(id).subscribe({
+      next: () => {
+        this.getEmployees();
+      },
+      error: (err) => {
+        console.error('Delete failed:', err);
+        alert(err.error?.message || 'Failed to delete employee.');
+      },
+    });
+  }
 }

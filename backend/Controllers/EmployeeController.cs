@@ -16,7 +16,13 @@ namespace backend.Controllers
         public async Task<ActionResult<List<EmployeeResponse>>> GetEmployees()
         {
             var employees = await _context.Employees
-                .Select(e => new EmployeeResponse(e.Id, e.Name, e.Email, e.City, e.Phone))
+                .Select(e => new EmployeeResponse(
+                    e.Id,
+                    e.Name ?? "",
+                    e.Email ?? "",
+                    e.City ?? "",
+                    e.Phone ?? ""
+                 ))
                 .ToListAsync();
             return Ok(employees);
         }
@@ -25,11 +31,19 @@ namespace backend.Controllers
         public async Task<ActionResult<EmployeeResponse>> GetEmployeeById(int id)
         {
             var employee = await _context.Employees
-                .Select(e => new EmployeeResponse(e.Id, e.Name, e.Email, e.City, e.Phone))
-                .FirstOrDefaultAsync(e => e.Id == id);
+            .Where(e => e.Id == id)
+            .Select(e => new EmployeeResponse(
+                e.Id,
+                e.Name ?? "",
+                e.Email ?? "",
+                e.City ?? "",
+                e.Phone ?? ""
+            ))
+            .FirstOrDefaultAsync();
+
             if (employee == null)
             {
-                return Ok(new { message = "Employee not found.", status = false });
+                return Ok(new { message = "Employee not found." });
             }
 
             return Ok(employee);
@@ -47,7 +61,7 @@ namespace backend.Controllers
             };
 
             if (employee == null)
-                return Ok(new { message = "Bad Request", status = false });
+                return Ok(new { message = "Bad Request" });
 
             _context.Employees.Add(employee);
             await _context.SaveChangesAsync();
@@ -60,27 +74,36 @@ namespace backend.Controllers
                 employee.Phone
         );
 
-            return Ok(new { message = "Employee created successfully!", response, status = true });
+            return Ok(new { message = "Employee created successfully!",response });
         }
 
         [HttpPut("UpdateEmployee/{id:int}")]
-        public async Task<IActionResult> UpdateEmployee(int id, Employee employee)
+        public async Task<ActionResult<EmployeeResponse>> UpdateEmployee(int id, CreateEmployeeRequest request)
         {
-            if (id != employee.Id)
+            var employee = await _context.Employees
+                .FirstOrDefaultAsync(existing => existing.Id == id);
+
+            if (employee == null)
             {
-                return Ok(new { message = "Bad Request.", status = false });
+                return NotFound(new { message = "Employee does not exist." });
             }
 
-            var employeeExists = await _context.Employees.AnyAsync(existing => existing.Id == id);
-            if (!employeeExists)
-            {
-                return Ok(new { message = "Employee does not exist.", status = false });
-            }
+            employee.Name = request.Name;
+            employee.Email = request.Email;
+            employee.City = request.City;
+            employee.Phone = request.Phone;
 
-            _context.Entry(employee).State = EntityState.Modified;
             await _context.SaveChangesAsync();
 
-            return Ok(new { message = "Employee updated.", status = true });
+            var response = new EmployeeResponse(
+                employee.Id,
+                employee.Name ?? string.Empty,
+                employee.Email ?? string.Empty,
+                employee.City ?? string.Empty,
+                employee.Phone ?? string.Empty
+            );
+
+            return Ok(new { message = "Employee updated successfully!", response });
         }
 
         [HttpDelete("DeleteEmployee/{id:int}")]
@@ -89,13 +112,13 @@ namespace backend.Controllers
             var employee = await _context.Employees.FindAsync(id);
             if (employee == null)
             {
-                return Ok(new { message = "Employee not found.", status = false });
+                return Ok(new { message = "Employee not found." });
             }
 
             _context.Employees.Remove(employee);
             await _context.SaveChangesAsync();
 
-            return Ok(new { message = "Employee deleted.", status = true });
+            return NoContent();
         }
     }
 }
